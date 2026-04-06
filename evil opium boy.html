@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Final HTML - Los Escobars</title>
+    <style>
+        /* Styles CSS */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: white;
+            color: #003366; /* Bleu foncé */
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #0055ff; /* Bleu */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Texte défilant (Marquee effect) */
+        .scrolling-names {
+            background-color: #0033cc;
+            color: white;
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .scrolling-names p {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* Menu de navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #e6f0ff;
+            padding: 10px;
+            border-bottom: 2px solid #0055ff;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #0055ff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Sections */
+        .content-section {
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* Galerie de photos 4x4 (Grid) */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2x2 pour faire 4 images au total */
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            height: auto;
+            border: 3px solid #0055ff;
+            border-radius: 8px;
+        }
+
+        /* Tableau */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background-color: #f0f5ff;
+        }
+
+        table, th, td {
+            border: 2px solid #0055ff;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0055ff;
+            color: white;
+        }
+
+        /* Formulaire */
+        form {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #0055ff;
+        }
+
+        button {
+            background-color: #0055ff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Groupe : Los Escobars</h1>
+        <p>Classe : NS2B</p>
+    </header>
+
+    <div class="scrolling-names">
+        <p>Membres du groupe : Paul Sebastien SATURNE | Judelaine NOËL | Bichley JOSEPH | Louvens JOSEPH | Moïse DJIRVENS</p>
+    </div>
+
+    <nav>
+        <a onclick="showSection('accueil')">Accueil & Membres</a>
+        <a onclick="showSection('sujet')">Sujet : L'Éducation</a>
+    </nav>
+
+    <div id="accueil" class="content-section">
+        <h2>Galerie du Projet</h2>
+        <div class="photo-grid">
+            <img src="https://image2url.com/r2/default/images/1775502584930-907b32c6-7a01-4b10-b6b0-4e1ff8d81a0e.jpg" alt="Éducation 1">
+            <img src="https://image2url.com/r2/default/images/1775502557342-7fd44da2-f773-4fc1-a36f-51cbaad911e6.jpg" alt="Éducation 2">
+            <img src="https://image2url.com/r2/default/images/1775502530527-4918f887-fc9f-42f7-92a8-e0999485d96a.jpg" alt="Éducation 3">
+            <img src="https://image2url.com/r2/default/images/1775502493722-0f875716-5204-4195-a128-9690496008c2.png" alt="Éducation 4">
+        </div>
+
+        <h2>Liste des Participants</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Date de Naissance</th>
+                    <th>Classe</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Saturne</td><td>Paul Sebastien</td><td>12/05/2007</td><td>NS2B</td></tr>
+                <tr><td>Noël</td><td>Judelaine</td><td>22/08/2008</td><td>NS2B</td></tr>
+                <tr><td>Joseph</td><td>Bichley</td><td>05/01/2009</td><td>NS2B</td></tr>
+                <tr><td>Joseph</td><td>Louvens</td><td>14/11/2007</td><td>NS2B</td></tr>
+                <tr><td>Djirvens</td><td>Moïse</td><td>30/03/2010</td><td>NS2B</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="sujet" class="content-section hidden">
+        <h2>Thème : L'Éducation en Haïti</h2>
+        <div id="text-content">
+            <p>L'éducation est le socle sur lequel repose le développement durable de toute nation. En Haïti, ce secteur représente à la fois un défi immense et un espoir vital pour la jeunesse. Elle permet aux individus d'acquérir les connaissances nécessaires pour transformer leur environnement.</p>
+            <p>Le système éducatif haïtien se compose de plusieurs cycles : le fondamental, le secondaire et le supérieur. Chaque étape joue un rôle crucial dans la formation de l'esprit critique de l'élève. Cependant, l'accès à une éducation de qualité reste inégal entre les zones urbaines et rurales.</p>
+            <p>Pour le groupe Los Escobars, traiter de l'éducation signifie souligner l'importance de l'innovation pédagogique. L'intégration des technologies comme le HTML dans les écoles est une étape nécessaire pour moderniser l'apprentissage et préparer les élèves aux métiers du futur.</p>
+            <p>L'éducation ne se limite pas aux murs d'une salle de classe. Elle englobe également l'éducation civique et morale, formant ainsi des citoyens responsables. Un élève bien formé est un atout majeur pour la stabilité sociale et économique du pays.</p>
+            <p>Il est impératif que les infrastructures scolaires soient améliorées. Des bibliothèques bien fournies et des laboratoires informatiques sont essentiels. Malgré les difficultés économiques, la soif de savoir des élèves haïtiens reste une force motrice indéniable.</p>
+            <p>En conclusion, l'éducation est l'arme la plus puissante pour changer le monde. Soutenir l'école, c'est investir dans l'avenir de chaque enfant. C'est un engagement collectif qui demande la participation de l'État, des parents et des enseignants pour garantir un avenir brillant à la génération NS2B.</p>
+            </div>
+
+        <h3>Contactez-nous</h3>
+        <form>
+            <label>Nom Complet :</label>
+            <input type="text" placeholder="Votre nom...">
+            <label>Email :</label>
+            <input type="email" placeholder="Votre email...">
+            <label>Message :</label>
+            <textarea rows="4" placeholder="Votre message..."></textarea>
+            <button type="submit">Envoyer</button>
+        </form>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.getElementById('accueil').classList.add('hidden');
+            document.getElementById('sujet').classList.add('hidden');
+            document.getElementById(id).classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
